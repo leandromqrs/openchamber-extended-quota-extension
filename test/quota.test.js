@@ -26,6 +26,13 @@ test('avoids repeating the provider name in window labels',()=>{
  const result=convertSnapshot({output:{snapshot:{version:6,providers:[{providerId:'qwencloud',rows:[{id:'qwencloud.month',account:'QwenCloud',label:'QwenCloud monthly',percentRemaining:50}]}]}}});
  assert.deepEqual(Object.keys(result.usage.windows),['QwenCloud · monthly']);
 });
+test('updates the legacy Antigravity Claude group without changing other providers',()=>{
+ const result=convertSnapshot({output:{snapshot:{version:6,providers:[
+  {providerId:'antigravity-local',rows:[{id:'ag.claude',label:'Claude and GPT models — account',percentRemaining:60}]},
+  {providerId:'qwencloud',rows:[{id:'qwen.claude',label:'Claude and GPT models',percentRemaining:50}]},
+ ]}}});
+ assert.deepEqual(Object.keys(result.usage.windows),['Google Antigravity · Claude models — account','QwenCloud · Claude and GPT models']);
+});
 test('converts direct provider rows and clamps over-quota values',()=>{
  const result=convertSnapshot({output:{snapshot:{version:6,providers:[{providerId:'jetbrains',rows:[{id:'jetbrains.balance',label:'Balance',type:'balance',amount:{decimal:'2.00',unit:{kind:'count',unit:'credit'}}},{id:'jetbrains.limit',label:'Limit',percentRemaining:-8}]}]}}});
  assert.deepEqual(Object.values(result.usage.windows).map(row=>row.usedPercent),[null,100]);

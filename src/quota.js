@@ -49,6 +49,7 @@ export function convertSnapshot(result) {
    const account=typeof row.account==='string' && row.account.toLowerCase()!==name.toLowerCase() ? row.account : undefined;
    let rowLabel=typeof row.label==='string' ? row.label : row.id;
    if(rowLabel.toLowerCase().startsWith(`${name.toLowerCase()} `)) rowLabel=rowLabel.slice(name.length).trim();
+   if(providerId==='antigravity-local') rowLabel=rowLabel.replace(/^Claude and GPT models(?=$| — )/,'Claude models');
    const label=[name,account,rowLabel].filter(Boolean).join(' · ').slice(0,118);
    let key=label; let i=2; while(Object.hasOwn(windows,key)) key=`${label} (${i++})`;
    windows[key]={usedPercent:percent,...(seconds[row.window]?{windowSeconds:seconds[row.window]}:{}),...(Number.isSafeInteger(reset) && reset>=0?{resetAt:reset}:{}),...(valueLabel?{valueLabel:valueLabel.slice(0,128)}:{})};

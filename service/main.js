@@ -229,6 +229,7 @@ function convertSnapshot(result) {
       const account = typeof row.account === "string" && row.account.toLowerCase() !== name.toLowerCase() ? row.account : void 0;
       let rowLabel = typeof row.label === "string" ? row.label : row.id;
       if (rowLabel.toLowerCase().startsWith(`${name.toLowerCase()} `)) rowLabel = rowLabel.slice(name.length).trim();
+      if (providerId === "antigravity-local") rowLabel = rowLabel.replace(/^Claude and GPT models(?=$| — )/, "Claude models");
       const label = [name, account, rowLabel].filter(Boolean).join(" \xB7 ").slice(0, 118);
       let key = label;
       let i = 2;
